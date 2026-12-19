@@ -32,10 +32,11 @@ htmlcov/
 .coverage
 coverage.xml
 
-# Environment
+# Environment & CLI local state
 .env
 .env.local
 .env.*.local
+.mlbox.json
 
 # IDE
 .vscode/

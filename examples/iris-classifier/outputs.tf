@@ -52,3 +52,9 @@ output "cicd_service_account" {
   value       = module.iam.cicd_sa_email
 }
 
+output "monitoring_dashboard_id" {
+  description = "Resource ID of the Cloud Monitoring observability dashboard, if enabled."
+  value       = length(module.monitoring) > 0 ? module.monitoring[0].dashboard_id : null
+}
+
+

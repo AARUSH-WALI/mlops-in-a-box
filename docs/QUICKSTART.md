@@ -18,7 +18,7 @@ This guide will take you from a fresh Google Cloud project to a live, monitored 
 ## Step 1: Clone the Repository & Install CLI
 
 ```bash
-git clone https://github.com/aarushwali/mlops-in-a-box.git
+git clone https://github.com/AARUSH-WALI/mlops-in-a-box.git
 cd mlops-in-a-box
 
 # Install mlbox CLI

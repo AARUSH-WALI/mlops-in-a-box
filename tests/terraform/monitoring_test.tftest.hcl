@@ -1,5 +1,8 @@
 # Test monitoring module planning
 
+mock_provider "google" {}
+mock_provider "archive" {}
+
 variables {
   project_id           = "test-mlops-project-12345"
   region               = "us-central1"
@@ -10,7 +13,7 @@ variables {
 }
 
 run "plan_monitoring" {
-  command = plan
+  command = apply
 
   module {
     source = "./modules/monitoring"
@@ -18,12 +21,21 @@ run "plan_monitoring" {
 
   assert {
     condition     = output.notification_channel_id != null
-    error_message = "Notification channel ID must be present in plan"
+    error_message = "Notification channel ID must be present"
   }
 
   assert {
     condition     = output.dashboard_id != null
-    error_message = "Operational dashboard ID must be present in plan"
+    error_message = "Operational dashboard ID must be present"
+  }
+
+  assert {
+    condition     = output.drift_check_function_url == null
+    error_message = "Drift check URL should be null when disabled"
+  }
+
+  assert {
+    condition     = output.auto_shutdown_function_url == null
+    error_message = "Auto-shutdown URL should be null when disabled"
   }
 }
-

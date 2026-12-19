@@ -1,5 +1,7 @@
 # Test storage module planning
 
+mock_provider "google" {}
+
 variables {
   project_id  = "test-mlops-project-12345"
   region      = "us-central1"
@@ -29,4 +31,3 @@ run "plan_storage" {
     error_message = "Staging bucket name did not match expected pattern"
   }
 }
-

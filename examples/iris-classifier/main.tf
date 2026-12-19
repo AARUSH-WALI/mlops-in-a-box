@@ -18,6 +18,10 @@ terraform {
       source  = "hashicorp/google"
       version = "~> 5.15"
     }
+    archive = {
+      source  = "hashicorp/archive"
+      version = "~> 2.4"
+    }
   }
 }
 
@@ -32,9 +36,10 @@ provider "google" {
 module "bootstrap" {
   source = "../../modules/bootstrap"
 
-  project_id = var.project_id
-  region     = var.region
-  labels     = var.labels
+  project_id                 = var.project_id
+  region                     = var.region
+  state_bucket_force_destroy = var.environment == "dev"
+  labels                     = var.labels
 }
 
 # -----------------------------------------------------------------------------
@@ -113,7 +118,27 @@ module "vertex_endpoint" {
 }
 
 # -----------------------------------------------------------------------------
-# 7. Cost Guardrails: Optional Billing Budget Alerts
+# 7. Observability & Guardrails: Dashboards, Drift Detection & Auto-Shutdown
+# -----------------------------------------------------------------------------
+module "monitoring" {
+  count  = var.enable_monitoring ? 1 : 0
+  source = "../../modules/monitoring"
+
+  project_id                      = var.project_id
+  region                          = var.region
+  name_prefix                     = var.name_prefix
+  endpoint_id                     = module.vertex_endpoint.endpoint_name
+  alert_email                     = var.alert_email
+  enable_drift_check              = var.enable_drift_check
+  enable_auto_shutdown            = var.enable_auto_shutdown
+  scheduler_service_account_email = module.iam.cicd_sa_email
+  labels                          = var.labels
+
+  depends_on = [module.bootstrap, module.vertex_endpoint, module.iam]
+}
+
+# -----------------------------------------------------------------------------
+# 8. Cost Guardrails: Optional Billing Budget Alerts
 # -----------------------------------------------------------------------------
 module "budget" {
   count  = var.enable_budget && var.billing_account != "" ? 1 : 0

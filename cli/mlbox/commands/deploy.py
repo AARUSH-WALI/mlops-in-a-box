@@ -28,6 +28,11 @@ def deploy_project(
     if not runner.ensure_installed():
         raise typer.Exit(code=1)
 
+    if not (cwd / ".terraform").exists():
+        if not runner.init():
+            console.print("[bold red]Terraform initialization failed.[/bold red]")
+            raise typer.Exit(code=1)
+
     success = runner.apply(auto_approve=auto_approve)
     if not success:
         console.print("[bold red]Deployment failed.[/bold red]")

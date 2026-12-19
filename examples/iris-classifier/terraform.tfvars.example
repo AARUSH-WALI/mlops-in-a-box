@@ -13,6 +13,11 @@ github_repo = "mlops-in-a-box"
 # Model container image settings
 container_image_tag = "latest"
 
+# Observability and idle cost guardrails
+enable_monitoring    = true
+enable_drift_check   = true
+enable_auto_shutdown = true
+
 # Optional budget alert guardrail
 enable_budget      = false
 billing_account    = "012345-6789AB-CDEF01"

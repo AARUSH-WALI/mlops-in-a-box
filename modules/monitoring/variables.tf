@@ -60,6 +60,12 @@ variable "idle_timeout_hours" {
   default     = 2
 }
 
+variable "scheduler_service_account_email" {
+  description = "Optional service account email used by Cloud Scheduler OIDC tokens to invoke monitoring Cloud Functions."
+  type        = string
+  default     = ""
+}
+
 variable "labels" {
   description = "Labels to attach to monitoring resources."
   type        = map(string)

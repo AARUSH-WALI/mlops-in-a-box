@@ -1,5 +1,7 @@
 # Test budget module planning
 
+mock_provider "google" {}
+
 variables {
   project_id         = "test-mlops-project-12345"
   billing_account    = "012345-6789AB-CDEF01"
@@ -20,4 +22,3 @@ run "plan_budget" {
     error_message = "Budget display name does not match expected name_prefix pattern"
   }
 }
-

@@ -13,6 +13,8 @@ locals {
     managed_by = "terraform"
     module     = "monitoring"
   })
+
+  scheduler_sa_email = var.scheduler_service_account_email != "" ? var.scheduler_service_account_email : "${var.project_id}@appspot.gserviceaccount.com"
 }
 
 # -----------------------------------------------------------------------------
@@ -267,7 +269,7 @@ resource "google_cloud_scheduler_job" "drift_check_schedule" {
     uri         = google_cloudfunctions2_function.drift_check[0].url
 
     oidc_token {
-      service_account_email = "${var.project_id}@appspot.gserviceaccount.com"
+      service_account_email = local.scheduler_sa_email
     }
   }
 }
@@ -336,7 +338,7 @@ resource "google_cloud_scheduler_job" "auto_shutdown_schedule" {
     uri         = google_cloudfunctions2_function.auto_shutdown[0].url
 
     oidc_token {
-      service_account_email = "${var.project_id}@appspot.gserviceaccount.com"
+      service_account_email = local.scheduler_sa_email
     }
   }
 }

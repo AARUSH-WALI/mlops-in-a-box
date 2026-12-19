@@ -42,10 +42,11 @@ def init_project(
     # Create local terraform.tfvars if it does not exist
     tfvars_file = cwd / "terraform.tfvars"
     if not tfvars_file.exists():
+        name_prefix = "iris-mlbox" if template == "iris-classifier" else "mlbox"
         content = (
             f'project_id  = "{project_id}"\n'
             f'region      = "{region}"\n'
-            f'name_prefix = "mlbox"\n'
+            f'name_prefix = "{name_prefix}"\n'
             f'github_org  = "{github_org}"\n'
             f'github_repo = "{github_repo}"\n'
         )

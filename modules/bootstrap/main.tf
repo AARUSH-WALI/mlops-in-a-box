@@ -49,8 +49,8 @@ resource "google_storage_bucket" "tfstate" {
   # Recommended: uniform bucket-level access instead of per-object ACLs.
   uniform_bucket_level_access = true
 
-  # Protect the state bucket from accidental deletion.
-  force_destroy = false
+  # Protect the state bucket from accidental deletion by default (configurable for dev teardowns).
+  force_destroy = var.state_bucket_force_destroy
 
   # Clean up old state versions after 30 days to control storage costs.
   lifecycle_rule {
@@ -60,10 +60,6 @@ resource "google_storage_bucket" "tfstate" {
     action {
       type = "Delete"
     }
-  }
-
-  lifecycle {
-    prevent_destroy = true
   }
 
   depends_on = [google_project_service.apis]

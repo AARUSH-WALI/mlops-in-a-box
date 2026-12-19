@@ -32,10 +32,10 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: "1.6"
+          terraform_version: "1.8"
 
       - name: Terraform Format Check
-        run: terraform fmt -check -recursive || true
+        run: terraform fmt -check -diff -recursive
         working-directory: modules/${{ matrix.module }}
 
       - name: Terraform Init
@@ -69,8 +69,7 @@ jobs:
             --output cli \
             --output junitxml \
             --output-file-path console,results.xml \
-            --config-file tests/security/checkov.yml \
-            --soft-fail
+            --config-file tests/security/checkov.yml
 
       - name: Upload Checkov Results
         if: always()
@@ -150,20 +149,32 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: "1.6"
+          terraform_version: "1.8"
 
-      - name: Init Modules for Test
-        run: |
-          for d in modules/*; do
-            if [ -d "$d" ]; then
-              echo "Initializing $d..."
-              terraform -chdir="$d" init -backend=false
-            fi
-          done
+      - name: Init Root for Tests
+        run: terraform init -backend=false
 
       - name: Run Terraform Tests
+        run: terraform test -test-directory=tests/terraform/ -verbose
+
+  example-terraform-validate:
+    name: Validate Iris Example (Terraform)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.8"
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -diff -recursive
+        working-directory: examples/iris-classifier
+
+      - name: Terraform Init & Validate
         run: |
-          for test_file in tests/terraform/*.tftest.hcl; do
-            echo "--- Testing: $test_file ---"
-            terraform test -test-directory=tests/terraform/ || true
-          done
+          terraform init -backend=false
+          terraform validate
+        working-directory: examples/iris-classifier

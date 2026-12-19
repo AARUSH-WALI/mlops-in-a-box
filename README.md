@@ -4,7 +4,7 @@
 
 **One command to deploy a monitored ML model on GCP Vertex AI, with CI/CD and cost guardrails.**
 
-[![CI](https://github.com/aarushwali/mlops-in-a-box/actions/workflows/ci.yml/badge.svg)](https://github.com/aarushwali/mlops-in-a-box/actions/workflows/ci.yml)
+[![CI](https://github.com/AARUSH-WALI/mlops-in-a-box/actions/workflows/ci.yml/badge.svg)](https://github.com/AARUSH-WALI/mlops-in-a-box/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Terraform](https://img.shields.io/badge/Terraform-%3E%3D1.6-purple.svg)](https://www.terraform.io/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -90,7 +90,7 @@ Model Endpoint Live! Endpoint ID: 4192847291847192841
 
 ### 1. Install `mlbox` CLI
 ```bash
-git clone https://github.com/aarushwali/mlops-in-a-box.git
+git clone https://github.com/AARUSH-WALI/mlops-in-a-box.git
 cd mlops-in-a-box
 pip install -e cli/
 ```

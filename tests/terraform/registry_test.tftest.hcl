@@ -1,5 +1,7 @@
 # Test registry module planning
 
+mock_provider "google" {}
+
 variables {
   project_id    = "test-mlops-project-12345"
   region        = "us-central1"
@@ -23,4 +25,3 @@ run "plan_registry" {
     error_message = "Docker registry URL constructed incorrectly"
   }
 }
-

@@ -28,7 +28,7 @@ variable "environment" {
 variable "github_org" {
   description = "GitHub organization or account name for Workload Identity Federation."
   type        = string
-  default     = "aarushwali"
+  default     = "AARUSH-WALI"
 }
 
 variable "github_repo" {
@@ -41,6 +41,24 @@ variable "container_image_tag" {
   description = "Tag of the serving container image to register with Vertex AI."
   type        = string
   default     = "latest"
+}
+
+variable "enable_monitoring" {
+  description = "Whether to provision Cloud Monitoring dashboards, alerts, and guardrail functions."
+  type        = bool
+  default     = true
+}
+
+variable "enable_drift_check" {
+  description = "Whether to deploy the periodic feature drift detection Cloud Function."
+  type        = bool
+  default     = true
+}
+
+variable "enable_auto_shutdown" {
+  description = "Whether to deploy the idle endpoint auto-shutdown Cloud Function."
+  type        = bool
+  default     = true
 }
 
 variable "enable_budget" {

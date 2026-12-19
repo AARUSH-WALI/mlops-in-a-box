@@ -1,5 +1,7 @@
 # Test network module planning
 
+mock_provider "google" {}
+
 variables {
   project_id  = "test-mlops-project-12345"
   region      = "us-central1"
@@ -29,4 +31,3 @@ run "plan_network" {
     error_message = "Cloud router name must match prefix naming convention"
   }
 }
-

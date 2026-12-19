@@ -1,5 +1,7 @@
 # Test bootstrap module planning and validation
 
+mock_provider "google" {}
+
 variables {
   project_id = "test-mlops-project-12345"
   region     = "us-central1"
@@ -30,4 +32,3 @@ run "plan_bootstrap" {
     error_message = "Expected at least 10 critical GCP APIs to be enabled"
   }
 }
-

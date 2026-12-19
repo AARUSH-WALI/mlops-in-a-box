@@ -1,5 +1,7 @@
 # Test IAM module planning and WIF configuration
 
+mock_provider "google" {}
+
 variables {
   project_id  = "test-mlops-project-12345"
   name_prefix = "test-mlops"
@@ -8,7 +10,7 @@ variables {
 }
 
 run "plan_iam" {
-  command = plan
+  command = apply
 
   module {
     source = "./modules/iam"
@@ -29,4 +31,3 @@ run "plan_iam" {
     error_message = "WIF provider name must not be empty"
   }
 }
-

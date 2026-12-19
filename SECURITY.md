@@ -13,7 +13,7 @@ responsibly.
 
 **Do NOT open a public GitHub issue for security vulnerabilities.**
 
-Instead, please email **[INSERT EMAIL]** with:
+Instead, please email **aarushwali@gmail.com** (or open a private [GitHub Security Advisory](https://github.com/AARUSH-WALI/mlops-in-a-box/security/advisories/new)) with:
 
 1. A description of the vulnerability
 2. Steps to reproduce the issue
