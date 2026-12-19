@@ -29,7 +29,7 @@ locals {
 
   cicd_sa_roles = [
     "roles/aiplatform.admin",         # Deploy models
-    "roles/storage.admin",            # Upload/manage artifacts
+    "roles/storage.objectAdmin",      # Upload/manage artifacts in GCS buckets
     "roles/artifactregistry.writer",  # Push container images
     "roles/cloudbuild.builds.editor", # Submit builds
   ]

@@ -68,9 +68,20 @@ jobs:
             --framework terraform \
             --output cli \
             --output junitxml \
-            --output github_failed_only \
-            --output-file-path console,results.xml,console \
+            --output-file-path console,results.xml \
             --config-file tests/security/checkov.yml
+
+      - name: Annotate Checkov Findings
+        if: failure() && hashFiles('results.xml') != ''
+        run: |
+          python3 -c '
+          import xml.etree.ElementTree as ET
+          tree = ET.parse("results.xml")
+          for tc in tree.findall(".//testcase"):
+              fail = tc.find("failure")
+              if fail is not None:
+                  print(f"::error title={tc.attrib.get(\"name\")}::{tc.attrib.get(\"classname\")} | {fail.attrib.get(\"message\", \"\")}")
+          '
 
       - name: Upload Checkov Results
         if: always()
