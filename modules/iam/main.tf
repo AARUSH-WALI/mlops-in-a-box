@@ -28,10 +28,9 @@ locals {
   ]
 
   cicd_sa_roles = [
-    "roles/aiplatform.admin",         # Deploy models
-    "roles/storage.objectAdmin",      # Upload/manage artifacts in GCS buckets
-    "roles/artifactregistry.writer",  # Push container images
-    "roles/cloudbuild.builds.editor", # Submit builds
+    "roles/aiplatform.admin",        # Deploy models
+    "roles/storage.objectAdmin",     # Upload/manage artifacts in GCS buckets
+    "roles/artifactregistry.writer", # Push container images
   ]
 }
 
@@ -76,8 +75,8 @@ resource "google_iam_workload_identity_pool_provider" "github" {
   display_name                       = "GitHub Actions OIDC Provider"
   description                        = "OIDC provider for GitHub Actions token exchange."
 
-  # Restrict token exchange to the specified GitHub organization
-  attribute_condition = "assertion.repository_owner == '${var.github_org}'"
+  # Restrict OIDC token exchange strictly to workflows running from the repo's main branch
+  attribute_condition = "assertion.sub == 'repo:${var.github_org}/${var.github_repo}:ref:refs/heads/main'"
 
   attribute_mapping = {
     "google.subject"             = "assertion.sub"

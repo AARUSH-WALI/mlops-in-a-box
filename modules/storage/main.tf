@@ -83,6 +83,7 @@ resource "google_storage_bucket" "models" {
 # Force destroy is always true since this is temporary data.
 # Lifecycle rule auto-deletes objects after 7 days to prevent accumulation.
 resource "google_storage_bucket" "staging" {
+  #checkov:skip=CKV_GCP_78:Staging bucket stores ephemeral 7-day temporary files; versioning is intentionally disabled to reduce storage overhead.
   name     = local.staging_bucket_name
   project  = var.project_id
   location = var.region

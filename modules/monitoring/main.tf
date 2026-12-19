@@ -195,6 +195,10 @@ resource "google_storage_bucket" "function_source" {
   public_access_prevention    = "enforced"
   force_destroy               = true
 
+  versioning {
+    enabled = true
+  }
+
   lifecycle_rule {
     action {
       type = "Delete"
@@ -245,6 +249,7 @@ resource "google_cloudfunctions2_function" "drift_check" {
     max_instance_count = 1
     available_memory   = "256M"
     timeout_seconds    = 120
+    ingress_settings   = "ALLOW_INTERNAL_ONLY"
     environment_variables = {
       GCP_PROJECT        = var.project_id
       DRIFT_Z_THRESHOLD  = "2.5"
@@ -313,6 +318,7 @@ resource "google_cloudfunctions2_function" "auto_shutdown" {
     max_instance_count = 1
     available_memory   = "256M"
     timeout_seconds    = 120
+    ingress_settings   = "ALLOW_INTERNAL_ONLY"
     environment_variables = {
       GCP_PROJECT        = var.project_id
       GCP_REGION         = var.region
