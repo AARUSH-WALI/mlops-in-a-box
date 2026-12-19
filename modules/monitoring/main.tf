@@ -36,7 +36,7 @@ resource "google_monitoring_notification_channel" "email" {
 # 2. Operational Dashboard (Latency, Request Rate, Errors)
 # -----------------------------------------------------------------------------
 resource "google_monitoring_dashboard" "mlops_dashboard" {
-  project        = var.project_id
+  project = var.project_id
   dashboard_json = jsonencode({
     displayName = "${var.name_prefix}-model-observability"
     gridLayout = {
@@ -192,6 +192,7 @@ resource "google_storage_bucket" "function_source" {
   location                    = var.region
   project                     = var.project_id
   uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
   force_destroy               = true
 
   lifecycle_rule {

@@ -2,6 +2,22 @@
 
 mock_provider "google" {}
 
+override_resource {
+  target = google_service_account.vertex_ai
+  values = {
+    name  = "projects/test-mlops-project-12345/serviceAccounts/test-mlops-vertex-sa@test-mlops-project-12345.iam.gserviceaccount.com"
+    email = "test-mlops-vertex-sa@test-mlops-project-12345.iam.gserviceaccount.com"
+  }
+}
+
+override_resource {
+  target = google_service_account.cicd
+  values = {
+    name  = "projects/test-mlops-project-12345/serviceAccounts/test-mlops-cicd-sa@test-mlops-project-12345.iam.gserviceaccount.com"
+    email = "test-mlops-cicd-sa@test-mlops-project-12345.iam.gserviceaccount.com"
+  }
+}
+
 variables {
   project_id  = "test-mlops-project-12345"
   name_prefix = "test-mlops"
@@ -17,13 +33,13 @@ run "plan_iam" {
   }
 
   assert {
-    condition     = length(output.vertex_sa_email) > 0
-    error_message = "Vertex AI SA email output must not be empty"
+    condition     = output.vertex_sa_email == "test-mlops-vertex-sa@test-mlops-project-12345.iam.gserviceaccount.com"
+    error_message = "Vertex AI SA email output did not match expected format"
   }
 
   assert {
-    condition     = length(output.cicd_sa_email) > 0
-    error_message = "CI/CD SA email output must not be empty"
+    condition     = output.cicd_sa_email == "test-mlops-cicd-sa@test-mlops-project-12345.iam.gserviceaccount.com"
+    error_message = "CI/CD SA email output did not match expected format"
   }
 
   assert {

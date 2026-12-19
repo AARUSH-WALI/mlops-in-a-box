@@ -46,8 +46,9 @@ resource "google_storage_bucket" "tfstate" {
     enabled = true
   }
 
-  # Recommended: uniform bucket-level access instead of per-object ACLs.
+  # Recommended: uniform bucket-level access and enforced public access prevention.
   uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
 
   # Protect the state bucket from accidental deletion by default (configurable for dev teardowns).
   force_destroy = var.state_bucket_force_destroy

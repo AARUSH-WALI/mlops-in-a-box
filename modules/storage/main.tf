@@ -29,6 +29,7 @@ resource "google_storage_bucket" "data" {
 
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
   force_destroy               = var.force_destroy
 
   versioning {
@@ -53,6 +54,7 @@ resource "google_storage_bucket" "models" {
 
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
   force_destroy               = var.force_destroy
 
   versioning {
@@ -87,6 +89,7 @@ resource "google_storage_bucket" "staging" {
 
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
   force_destroy               = true # Always force-destroyable; staging data is disposable
 
   versioning {

@@ -68,7 +68,8 @@ jobs:
             --framework terraform \
             --output cli \
             --output junitxml \
-            --output-file-path console,results.xml \
+            --output github_failed_only \
+            --output-file-path console,results.xml,console \
             --config-file tests/security/checkov.yml
 
       - name: Upload Checkov Results
@@ -152,7 +153,7 @@ jobs:
           terraform_version: "1.8"
 
       - name: Init Root for Tests
-        run: terraform init -backend=false
+        run: terraform init -backend=false -test-directory=tests/terraform/
 
       - name: Run Terraform Tests
         run: terraform test -test-directory=tests/terraform/ -verbose

@@ -22,16 +22,16 @@ resource "google_service_account" "cicd" {
 
 locals {
   vertex_sa_roles = [
-    "roles/aiplatform.user",       # Manage Vertex AI resources
-    "roles/storage.objectAdmin",   # Read/write model artifacts and data in GCS
+    "roles/aiplatform.user",         # Manage Vertex AI resources
+    "roles/storage.objectAdmin",     # Read/write model artifacts and data in GCS
     "roles/artifactregistry.reader", # Pull container images
   ]
 
   cicd_sa_roles = [
-    "roles/aiplatform.admin",          # Deploy models
-    "roles/storage.admin",             # Upload/manage artifacts
-    "roles/artifactregistry.writer",   # Push container images
-    "roles/cloudbuild.builds.editor",  # Submit builds
+    "roles/aiplatform.admin",         # Deploy models
+    "roles/storage.admin",            # Upload/manage artifacts
+    "roles/artifactregistry.writer",  # Push container images
+    "roles/cloudbuild.builds.editor", # Submit builds
   ]
 }
 
@@ -51,11 +51,11 @@ resource "google_project_iam_member" "cicd_roles" {
   member  = "serviceAccount:${google_service_account.cicd.email}"
 }
 
-# Allow the CI/CD SA to act as the Vertex AI SA during deployments
-resource "google_project_iam_member" "cicd_act_as_vertex" {
-  project = var.project_id
-  role    = "roles/iam.serviceAccountUser"
-  member  = "serviceAccount:${google_service_account.cicd.email}"
+# Allow the CI/CD SA to act as the Vertex AI SA during deployments (scoped to vertex_ai SA only)
+resource "google_service_account_iam_member" "cicd_act_as_vertex" {
+  service_account_id = google_service_account.vertex_ai.name
+  role               = "roles/iam.serviceAccountUser"
+  member             = "serviceAccount:${google_service_account.cicd.email}"
 }
 
 # -----------------------------------------------------------------------------
